@@ -63,3 +63,12 @@ Proyek ini memakai Expo SDK 58. Expo Go di iPhone hanya mendukung SDK terbaru (s
 ## License
 
 MIT
+
+## QA
+
+```bash
+npm run typecheck
+npm test
+```
+
+`npm test` needs `expo-modules-core` and `@react-native/jest-preset` as devDependencies.
