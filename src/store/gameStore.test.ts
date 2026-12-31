@@ -22,7 +22,12 @@ describe('gameStore undo', () => {
 
     const initialPos = useGameStore.getState().state!.players[0].position;
 
+    // Fixed dice (2 + 3, no doubles). With real randomness ~1.4% of rolls end on a card that sends
+    // the player back to the start, which made the `not.toBe(initialPos)` check flaky.
+    const rolls = [0.2, 0.4];
+    const rand = jest.spyOn(Math, 'random').mockImplementation(() => rolls.shift() ?? 0.99);
     useGameStore.getState().rollAndMove();
+    rand.mockRestore();
     const afterRollPos = useGameStore.getState().state!.players[0].position;
 
     expect(afterRollPos).not.toBe(initialPos);
